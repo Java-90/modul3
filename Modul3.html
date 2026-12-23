@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      p,
+      button,
+      div {
+        display: inline;
+        font-size: 2rem;
+      }
+
+      .red {
+        color: red;
+      }
+    </style>
+
+    <script>
+      var Geld = 0;
+
+      function farbe() {
+        var abziehen = document.getElementById("Kontostand");
+
+        if (Geld < 0) {
+          abziehen.classList.add("red");
+        } else if (Geld >= 0) {
+          abziehen.classList.remove("red");
+        }
+      }
+
+      var Geld1 = 0;
+      function einzahlen() {
+        var kontostand = document.getElementById("Kontostand");
+
+        kontostand.innerHTML = Geld;
+        Geld1 += 100;
+        if (Geld1 > 1000) {
+          alert("Mehr einzahlen nicht möglich");
+        }
+
+        if (Geld < 1000) {
+          Geld += 100;
+        }
+        farbe();
+      }
+
+      function auszahlen() {
+        var abziehen = document.getElementById("Kontostand");
+        Geld -= 100;
+        abziehen.innerHTML = Geld;
+        if (Geld < -100) {
+          alert("Auzahlen nicht möglich");
+        }
+        farbe();
+      }
+
+      function zurücksetzen() {
+        var reset = document.getElementById("Kontostand");
+        Geld = 0;
+        reset.innerHTML = Geld;
+        farbe();
+      }
+    </script>
+  </head>
+  <body>
+    <button onclick="auszahlen()">100€ Auszahlen</button>
+    <div>
+      Konstostand:
+      <p id="Kontostand">0</p>
+      €
+    </div>
+    <button onclick="einzahlen()">100€ Einzahlen</button>
+    <button onclick="zurücksetzen()">Reset</button>
+  </body>
+</html>
